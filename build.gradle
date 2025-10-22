@@ -7,6 +7,7 @@ version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
+    //mavenLocal()
 }
 
 dependencies {
@@ -21,12 +22,17 @@ dependencies {
     //WEBDRIVER MANAGER PARA LA GESTIÔN DEL DRIVER
     testImplementation("io.github.bonigarcia:webdrivermanager:6.2.0")
 
-    //GHERKIN
+    //Apache POI
+    testImplementation 'org.apache.poi:poi-ooxml:5.4.0'
+
+
     testImplementation 'io.cucumber:cucumber-java:7.14.0'
     testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.14.0'
     testImplementation 'org.junit.platform:junit-platform-suite:1.10.0'
+
 }
 
 test {
     useJUnitPlatform()
+    include '**/runners/**'
 }
