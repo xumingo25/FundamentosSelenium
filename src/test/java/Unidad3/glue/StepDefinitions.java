@@ -12,7 +12,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 public class StepDefinitions {
-    WebDriver driver;
     HomePage homePage;
     LoginPage loginPage;
 
@@ -20,10 +19,9 @@ public class StepDefinitions {
     @Given("el usuario se encuentra en el home")
     public void el_usuario_se_encuentra_en_el_home() {
         //settear driver
-        WebDriverManager.chromedriver().setup();
         //instanciar driver
-        driver = new ChromeDriver();
-        homePage = new HomePage(driver);
+
+        homePage = new HomePage();
         homePage.cargarUrl("https://demowebshop.tricentis.com/");
         homePage.maximizarBrowser();
     }
@@ -31,7 +29,7 @@ public class StepDefinitions {
     @When("selecciona link log in")
     public void selecciona_link_log_in() {
         homePage.irALogin();
-        loginPage = new LoginPage(homePage.getDriver()); //Se instancia Login Page
+        loginPage = new LoginPage(); //Se instancia Login Page
     }
 
     @Then("se visualiza modal de inicio de sesion")

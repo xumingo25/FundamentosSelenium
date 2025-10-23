@@ -7,6 +7,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
 public class BaseClass {
@@ -33,7 +34,7 @@ public class BaseClass {
     //buscar Elemento Web esperando maximo 10 segundos en base a condición
     public WebElement esperarWebElement(By locator){
         try {
-            espera = new WebDriverWait(this.driver,10);
+            espera = new WebDriverWait(this.driver, Duration.ofSeconds(10));
             //return driver.findElement(locator);
             return espera.until(ExpectedConditions.presenceOfElementLocated(locator));
             //obtener el elemento web a retornar
@@ -48,7 +49,7 @@ public class BaseClass {
     //buscar Elementos Web esperando maximo 20 segundos en base a condición.
     public List<WebElement> esperarWebElements(By locator){
         try {
-            espera = new WebDriverWait(this.driver,20);
+            espera = new WebDriverWait(this.driver,Duration.ofSeconds(10));
             //return driver.findElement(locator);
             return espera.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
             //obtener el elemento web a retornar

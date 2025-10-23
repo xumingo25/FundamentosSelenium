@@ -9,8 +9,8 @@ public class HomePage extends BaseClass {
 
     By locatorLogin = By.linkText("Log in");
 
-    public HomePage(WebDriver driver) {
-        super(driver);
+    public HomePage() {
+        super();
     }
 
     //Acciones

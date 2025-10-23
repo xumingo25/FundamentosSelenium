@@ -13,10 +13,13 @@ import static io.cucumber.junit.platform.engine.Constants.FILTER_TAGS_PROPERTY_N
 @Suite
 @IncludeEngines("cucumber")
 @SelectClasspathResource("features")
-@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value="pretty")
-@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value="html:target/cucumber-reports/cucumber.html")
-@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value="json:target/cucumber-reports/cucumber.json")
-@ConfigurationParameter(key= GLUE_PROPERTY_NAME, value="Unidad3.glue")
+@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME,
+        value = "pretty, " +
+                "html:target/cucumber-reports/cucumber.html, " +
+                "json:target/cucumber-reports/cucumber.json, " +
+                "junit:target/cucumber-reports/cucumber.xml, " +
+                "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:")
+@ConfigurationParameter(key= GLUE_PROPERTY_NAME, value="Unidad3.glue, Unidad3.hooks")
 @ConfigurationParameter(key = FEATURES_PROPERTY_NAME, value= "src/test/java/Unidad3/features")
 @ConfigurationParameter(key = FILTER_TAGS_PROPERTY_NAME , value= "@Smoke")
 public class TestRunner {

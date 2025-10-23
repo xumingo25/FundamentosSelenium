@@ -17,8 +17,8 @@ public class RegisterPage extends BaseClass {
     By locatorErrorMessageMailUsed = By.xpath("//li[text()='The specified email already exists']");
     By locatorUserEmptyMessage = By.xpath("//span[@for='FirstName']");
 
-    public RegisterPage(WebDriver driver) {
-        super(driver);
+    public RegisterPage() {
+        super();
     }
 
     public void crearCuenta(int genero,String nombre,String apellido,String mail,String pass,String confirmPass){

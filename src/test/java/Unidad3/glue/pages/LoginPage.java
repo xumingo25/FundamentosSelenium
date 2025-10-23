@@ -11,8 +11,8 @@ public class LoginPage extends BaseClass {
     By locatorBotonLogin = By.xpath("//input[@value='Log in']");
     By locatorErrorLogin = By.xpath("//div[@class='validation-summary-errors']");
 
-    public LoginPage(WebDriver driver) {
-        super(driver);
+    public LoginPage() {
+
     }
 
     public String obtenerTituloModalLogin(){
