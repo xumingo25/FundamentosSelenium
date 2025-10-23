@@ -50,6 +50,9 @@ public class StepDefinitions {
 
     }
 
+
+
+
     @Then("boton iniciar sesion")
     public void boton_iniciar_sesion() {
         Assertions.assertTrue(loginPage.obtenerBtnLogin());
@@ -57,28 +60,24 @@ public class StepDefinitions {
     }
 
 
-    @When("se ingresa mail")
-    public void se_ingresa_mail() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+    @When("se ingresa mail {string}")
+    public void se_ingresa_mail(String docString) {
+        loginPage.ingresarEmail(docString);
     }
 
-    @When("se ingresa password")
-    public void se_ingresa_password() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+    @When("se ingresa password {string}")
+    public void se_ingresa_password(String docString) {
+       loginPage.ingresarPassword(docString);
     }
 
     @When("presiona boton Log in")
     public void presiona_boton_log_in() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        loginPage.login();
     }
 
-    @Then("se visualiza mensaje de error")
+    @Then("se visualiza mensaje de error {string}")
     public void se_visualiza_mensaje_de_error(String docString) {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        Assertions.assertEquals(docString,loginPage.obtenerErrorLogin());
     }
 
     @Then("se visualiza el home del sitio")
